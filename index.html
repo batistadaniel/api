@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Metrô DF - API Local</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        #map { height: 100vh; width: 100%; background: #f0f0f0; }
+        .legend {
+            background: white; padding: 10px; border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2); line-height: 22px;
+        }
+        .legend i {
+            width: 25px; height: 5px; display: inline-block;
+            vertical-align: middle; margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Inicializa o mapa
+    const map = L.map('map').setView([-15.84, -48.02], 12);
+
+    // Adiciona camada de mapa (OpenStreetMap)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    // Função para definir cor baseada na propriedade da API
+    function definirEstilo(prop) {
+        if (prop.linha_verde && prop.linha_laranja) return { color: "#FFD700", weight: 6 }; // Compartilhado (Dourado)
+        if (prop.linha_verde) return { color: "#00a650", weight: 5 }; // Verde
+        if (prop.linha_laranja) return { color: "#f37021", weight: 5 }; // Laranja
+        return { color: "#666", weight: 3 };
+    }
+
+    // Consome a sua API direto do Localhost
+    async function carregarMetro() {
+        try {
+            const response = await fetch('http://localhost:3000/linha-metro');
+            const data = await response.json();
+
+            if (!data.linhas_metro) {
+                console.error("Estrutura de dados inválida", data);
+                return;
+            }
+
+            data.linhas_metro.forEach(linha => {
+                // Como geometria é MultiLineString, percorremos os arrays
+                linha.geometria.coordenadas.forEach(segmento => {
+                    
+                    // IMPORTANTE: Inverter [lng, lat] para [lat, lng] que o Leaflet exige
+                    const pontosInvertidos = segmento.map(ponto => [ponto[1], ponto[0]]);
+
+                    // Cria a linha no mapa
+                    L.polyline(pontosInvertidos, {
+                        ...definirEstilo(linha.propriedades),
+                        opacity: 0.8,
+                        lineJoin: 'round'
+                    })
+                    .bindPopup(`<b>ID:</b> ${linha.id}<br><b>Linha Verde:</b> ${linha.propriedades.linha_verde}<br><b>Linha Laranja:</b> ${linha.propriedades.linha_laranja}`)
+                    .addTo(map);
+                });
+            });
+
+        } catch (error) {
+            console.error("Erro ao carregar API:", error);
+            alert("Não foi possível conectar na API em http://localhost:3000/linha-metro. Verifique o CORS no seu servidor Node.js.");
+        }
+    }
+
+    // Executa a carga
+    carregarMetro();
+
+    // Adiciona a Legenda
+    const legend = L.control({position: 'bottomright'});
+    legend.onAdd = function () {
+        const div = L.DomUtil.create('div', 'legend');
+        div.innerHTML += '<b>Metrô DF</b><br>';
+        div.innerHTML += '<i style="background: #00a650"></i> Linha Verde<br>';
+        div.innerHTML += '<i style="background: #f37021"></i> Linha Laranja<br>';
+        div.innerHTML += '<i style="background: #FFD700"></i> Compartilhado';
+        return div;
+    };
+    legend.addTo(map);
+
+</script>
+</body>
+</html>
