@@ -28,7 +28,7 @@ const getLatestPositions = async (req, res) => {
   const startTime = performance.now();
   let emptyLinesCount = 0;
   const { linha, prefixo } = req.params;
-  const baseUrl = "https://geoserver.semob.df.gov.br/geoserver/semob/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=semob%3A%C3%9Altima%20posi%C3%A7%C3%A3o%20da%20frota&outputFormat=application%2Fjson";
+  const baseUrl = "https://geoserver.semob.df.gov.br/geoserver/semob/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=semob%3Aultima_posicao&outputFormat=application%2Fjson";
 
   try {
     let currentUrl = baseUrl;

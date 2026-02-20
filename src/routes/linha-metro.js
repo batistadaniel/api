@@ -8,7 +8,7 @@ const wgs84 = "+proj=longlat +datum=WGS84 +no_defs";
 const linhaMetro = async (req, res) => {
     const inicio = performance.now();
     try {
-        const url = `https://geoserver.semob.df.gov.br/geoserver/semob/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=semob%3ALinha%20Metr%C3%B4&outputFormat=application%2Fjson`;
+        const url = `https://geoserver.semob.df.gov.br/geoserver/semob/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=semob%3Alinha_metro&outputFormat=application%2Fjson`;
         
         const response = await fetch(url);
         if (!response.ok) {

@@ -1,6 +1,6 @@
 import express from "express";
 import getLatestPositions from "../controllers/busController.js";
-import tracado from "./tracado.js";
+// import tracado from "./tracado.js";
 
 const router = express.Router();
 
@@ -16,6 +16,6 @@ router.get("/ultima-posicao/prefixo/:prefixo", getLatestPositions);
 // Rota por Empresa (ex: /ultima-posicao/empresa/PIRACICABANA)
 router.get("/ultima-posicao/empresa/:empresa", getLatestPositions);
 
-router.get("/tracado/:linha", tracado)
+// router.get("/tracado/:linha", tracado)
 
 export default router;

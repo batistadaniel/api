@@ -16,7 +16,7 @@ app.use("/", routes);
 const port = 3000;
 
 app.get('/', (req, res) => {
-    res.send('Bem-vindo à API de Traçados de Linhas de Ônibus do DF!');
+    res.send('Bem-vindo à API de Ônibus do DF!');
 });
 
 app.listen(port, () => {

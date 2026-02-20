@@ -6,7 +6,7 @@ const WGS84 = "+proj=longlat +datum=WGS84 +no_defs";
 
 const getMetroStations = async (req, res) => {
   const startTime = performance.now();
-  const url = "https://geoserver.semob.df.gov.br/geoserver/semob/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=semob%3AEsta%C3%A7%C3%B5es%20de%20%20Metr%C3%B4&outputFormat=application%2Fjson";
+  const url = "https://geoserver.semob.df.gov.br/geoserver/semob/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=semob%3Aestacoes_metro&outputFormat=application%2Fjson";
 
   try {
     const response = await fetch(url);
